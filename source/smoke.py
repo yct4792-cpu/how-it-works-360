@@ -2,7 +2,7 @@ exec(open('check.py').read().split(' for query')[0].replace('with sync_playwrigh
 page.set_default_timeout(50000)
 err=[]
 page.on('pageerror',lambda e:err.append(str(e)))
-page.goto(Path('../index.html').resolve().as_uri())
+page.goto(Path('../index.html').resolve().as_uri()+'?play')
 page.wait_for_timeout(900);page.screenshot(path="mobile.png",full_page=True)
 print(page.inner_text("#quest"),flush=True)
 page.evaluate("""()=>{document.querySelectorAll('#choices button')[0].click();document.querySelector('#launch').click()}""")

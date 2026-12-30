@@ -1,0 +1,5 @@
+source/node_modules
+source/bundle.js
+source/data.json
+source/images.js
+source/test/output/

@@ -220,5 +220,35 @@
     "role": "Original AI-generated distant scenery or its WebP rendition",
     "size": 87638,
     "sha256": "d766f1268541c8ff0031cac2b21552c29d15919c7f60104cc9642946fb55b9a3"
+  },
+  {
+    "path": "source/icon.svg",
+    "role": "Original app icon drawn in code for Adventure Islands (no third-party art)",
+    "size": 798,
+    "sha256": "09724d2ed4a59436b180e309b47baedd1adb2d87e02d547a2aa5229b3e41b62c"
+  },
+  {
+    "path": "icon-192.png",
+    "role": "Original app icon drawn in code for Adventure Islands (no third-party art)",
+    "size": 5929,
+    "sha256": "bfedfb74938dba6dea7a2e2b316a97c00401a0533fda70142ea0fe2b19be9c07"
+  },
+  {
+    "path": "icon-512.png",
+    "role": "Original app icon drawn in code for Adventure Islands (no third-party art)",
+    "size": 16726,
+    "sha256": "b6c953de317e404e0180e4d247aed91dfde924a677be5957fa8c1ceb2d2096f5"
+  },
+  {
+    "path": "icon-maskable-512.png",
+    "role": "Original app icon drawn in code for Adventure Islands (no third-party art)",
+    "size": 14599,
+    "sha256": "28758322c422d1e18a5ae193c6f740703b5b51e834feaf368790c569cc226597"
+  },
+  {
+    "path": "apple-touch-icon.png",
+    "role": "Original app icon drawn in code for Adventure Islands (no third-party art)",
+    "size": 5665,
+    "sha256": "de59e10698538e65061df80d5e49ccdbaed20e22dd5ab1a2aafa2ec4ad92f08e"
   }
 ]

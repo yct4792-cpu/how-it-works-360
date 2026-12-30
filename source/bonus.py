@@ -2,7 +2,7 @@ exec(open('check.py').read().split(' for query')[0].replace('with sync_playwrigh
 page.set_default_timeout(15000)
 err=[]
 page.on('pageerror',lambda e:err.append(str(e)))
-page.goto(Path('../index.html').resolve().as_uri())
+page.goto(Path('../index.html').resolve().as_uri()+'?play')
 print(page.evaluate("""()=>{
 let el=id=>document.getElementById(id)
 el('practice').click()

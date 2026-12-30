@@ -8,7 +8,7 @@ html=Path('../index.html').read_text()
 import re
 print(re.findall(r'.{30}3\.35.{35}',html)[-1:],flush=True)
 html=html.replace('3.35:1.65','.001:.001')
-page.goto(Path('../index.html').resolve().as_uri()+q)
+page.goto(Path('../index.html').resolve().as_uri()+(q or '?play'))
 page.evaluate('localStorage.clear()')
 page.set_content(html)
 for i in range(195):

@@ -3,7 +3,7 @@ err=[]
 page.on('pageerror',lambda e:err.append(str(e)))
 page.set_default_timeout(12000)
 page.set_viewport_size(dict(width=1250,height=900))
-page.goto(Path('../index.html').resolve().as_uri())
+page.goto(Path('../index.html').resolve().as_uri()+'?play')
 for i in range(13):
  k=[3,2,4]+[((w*3+2)%5) for w in range(10)]
  page.evaluate("""([i,k])=>{let el=id=>document.getElementById(id);el('journey').click();document.querySelectorAll('#routes button')[i*5].click()

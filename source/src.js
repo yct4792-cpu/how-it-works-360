@@ -1,5 +1,7 @@
-let kid=false;
+let kid=false,adventure=null;
 import * as T from 'three'
+import {startAdventure} from './adventure/app.js'
+import {merge as mergeAdventure} from './adventure/progress.js'
 import {SVGRenderer} from 'three/addons/renderers/SVGRenderer.js'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import D from './data.json'
@@ -134,6 +136,7 @@ $('slow').onclick=()=>{slow=!slow;$('slow').classList.toggle('on',slow)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&film)toggle()})
 let last=0
 function frame(now){requestAnimationFrame(frame);let dt=Math.min((now-last)/1000,.08);if(flat&&dt<.065)return;last=now
+if(adventure?.active){adventure.frame(dt||0);return}
 if(kid){playframe(dt);return}if(running&&!document.hidden&&!$('dlg').open)t=(t+dt*(slow?.5:1)/period)%1
 $('time').value=Math.round(t*1000);movers.forEach(f=>f(t*Q));r.render(scene,camera)}
 if(s.j>=5)s.k=target();build();render();requestAnimationFrame(frame)
@@ -483,6 +486,8 @@ function title(w){return pair(names[w],1)}
 function jump(j,daily=false){dayRun=daily;let w=Math.floor(j%65/5);s.mode=Math.floor(j/65);s.stages[w]=j%5;$('dlg').close();begin(w)}
 function next(){if(dayRun){let n=today.find(n=>!s.daily.includes(n));if(n!=null)return jump(n,true);dayRun=false;return map()}
 let n=mission();for(let j=0;j<195;j++){n=(n+1)%195;if(!s.badges.includes(n))return jump(n)}map()}
+function exportSave(){let a=document.createElement('a');a.download='Adventure-progress.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({badges:s.badges,done:s.done,built:s.built,books:s.books,drills:s.drills,adv:s.adv})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+async function importSave(f){try{if(!f||f.size>50000)throw 0;let o=JSON.parse(await f.text());for(let [k,max] of [['badges',195],['done',100],['built',13],['books',13]])if(!Array.isArray(o[k])||o[k].some(n=>!Number.isInteger(n)||n<0||n>=max))throw 0;for(let k of ['badges','done','built','books'])s[k]=[...new Set([...s[k],...o[k]])];if(Number.isSafeInteger(o.drills))s.drills=Math.max(s.drills,o.drills);s.stickers=[...new Set(s.badges.map(i=>i%65))];mergeAdventure(s.adv,o.adv);save();return true}catch{return false}}
 function map(){
  $('title').textContent=tr('Adventure passport','冒险护照')+' · '+s.badges.length+'/195'
  $('list').innerHTML='<p>'+tr('Explore 13 worlds three ways. Pick any mission.','13个世界，三种玩法。任选一关。')+'</p><div id=modes>'+[0,1,2].map(m=>'<button class="'+(m===mode?'chosen':'')+'">'+chapter(m)+' '+s.badges.filter(i=>Math.floor(i/65)===m).length+'/65</button>').join('')+'</div><div id=routes></div><p>'+tr('Progress saves in this browser. Back up before changing devices.','进度保存在本浏览器。更换设备前请备份。')+'</p><button id=exportSave>'+tr('Save a copy','导出进度')+'</button> <button id=loadSave>'+tr('Restore progress','导入进度')+'</button><input type=file hidden id=restore accept=".json">'
@@ -490,9 +495,9 @@ function map(){
  $('routes').innerHTML=names.map((a,w)=>'<div class=route><img width="94" alt="" src="'+thumbs[w]+'"><b>'+a[0]+' '+title(w)+'</b><div>'+Array.from({length:5},(_,j)=>{let k=65*m+w*5+j;return '<button data-num="'+k+'" class="'+(s.badges.includes(k)?'won':'')+'">'+(s.badges.includes(k)?'★':j+1)+'</button>'}).join('')+'</div></div>').join('')
  $('routes').querySelectorAll('button').forEach(b=>b.onclick=()=>jump(+b.dataset.num))}
  rows(mode)
- $('exportSave').onclick=()=>{let a=document.createElement('a');a.download='Adventure-progress.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({badges:s.badges,done:s.done,built:s.built,books:s.books,drills:s.drills})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+ $('exportSave').onclick=exportSave
  $('loadSave').onclick=()=>$('restore').click()
- $('restore').onchange=async e=>{try{let f=e.target.files[0];if(f.size>50000)throw 0;let o=JSON.parse(await f.text());for(let [k,max] of [['badges',195],['done',100],['built',13],['books',13]])if(!Array.isArray(o[k])||o[k].some(n=>!Number.isInteger(n)||n<0||n>=max))throw 0;for(let k of ['badges','done','built','books'])s[k]=[...new Set([...s[k],...o[k]])];if(Number.isSafeInteger(o.drills))s.drills=Math.max(s.drills,o.drills);s.stickers=[...new Set(s.badges.map(i=>i%65))];save();words();map()}catch{alert(tr('Choose a progress backup.','请选择进度备份。'))}}
+ $('restore').onchange=async e=>{if(await importSave(e.target.files[0])){words();map()}else alert(tr('Choose a progress backup.','请选择进度备份。'))}
  $('dlg').showModal();$('dlg').scrollTop=0
 }
 function words(){
@@ -587,7 +592,7 @@ function practice(n=world){
  $('dlg').showModal();$('dlg').scrollTop=0
 }
 function fit(){if(!kid)return;camera.rotation.set(0,0,0);let w=$('toy').clientWidth,h=$('toy').clientHeight,a=w/h,v=Math.max(world>=3?3.15:world===1?2.98:2.52,(world>=3?4.12:world===0?4.16:3.22)/a);Object.assign(camera,{left:-v*a,right:v*a,top:v,bottom:-v,zoom:1});camera.position.set(.72,2.2,14);camera.lookAt(0,world>=3?.26:world===1?.48:0,0);camera.updateProjectionMatrix();r.setSize(w,h)}
-function enter(){kid=true;document.body.classList.add('kids');g.visible=false;sandbox.visible=true;orbit.enabled=false;$('toy').prepend($('screen'));begin(s.lastWorld??4);window.scrollTo(0,0)}
+function enter(){adventure?.close();kid=true;document.body.classList.add('kids');g.visible=false;sandbox.visible=true;orbit.enabled=false;$('toy').prepend($('screen'));begin(s.lastWorld??4);window.scrollTo(0,0)}
 function leave(n){kid=false;sandbox.visible=false;g.visible=true;orbit.enabled=true;document.body.classList.remove('kids');$('stage').prepend($('screen'));resize();home();if(n!=null)go(n);else render();window.scrollTo(0,0)}
 let adaptive=0
 function playframe(dt){
@@ -610,9 +615,29 @@ $('screen').addEventListener('pointerdown',e=>{if(kid&&!ride){lx=e.clientX;ly=e.
 $('screen').addEventListener('pointermove',e=>{if(autoDrag){spin+=(lx-e.clientX)*.01;tilt=Math.max(-.24,Math.min(1.02,tilt+(e.clientY-ly)*.008));lx=e.clientX;ly=e.clientY}})
 $('screen').addEventListener('lostpointercapture',()=>autoDrag=false)
 $('kidback').onclick=enter
-$('language').onchange=e=>{s.l=e.target.selectedIndex;save();if(kid)words();else render()}
+function setLanguage(i){s.l=i;$('language').selectedIndex=i;save();if(adventure?.active){adventure.setLanguage();return}if(kid)words();else render();adventure?.tabs()}
+$('language').onchange=e=>setLanguage(e.target.selectedIndex)
 new ResizeObserver(fit).observe($('toy'))
-if(!location.search.includes('lab'))enter();else sandbox.visible=false
+let baseRatio=Math.min(devicePixelRatio,1.7)
+const host={
+ r,flat,save:s,env:scene.environment,store:save,exportSave,importSave,setLanguage,
+ playWorld(w){enter();if(w!=null)begin(w);window.scrollTo(0,0)},
+ openLabs(){leave()},
+ takeRenderer(el){kid=false;orbit.enabled=false;sandbox.visible=false;g.visible=false;document.body.classList.remove('kids','film');film=false;el.prepend($('screen'));if(!flat){r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.08}},
+ restoreRenderer(){if(!flat){r.toneMapping=T.NoToneMapping;r.toneMappingExposure=1}},
+ size(w,h){r.setSize(w,h)},
+ render(sc,cam){r.render(sc,cam)},
+ reduce(){if(baseRatio>1){baseRatio=1;r.setPixelRatio(1)}else if(r.shadowMap.enabled){r.shadowMap.enabled=false;sun.castShadow=false}},
+ setQuality(low){if(flat)return;baseRatio=low?1:Math.min(devicePixelRatio,1.7);r.setPixelRatio(baseRatio);r.shadowMap.enabled=!low},
+ // A still picture of one scene, used for the part pictures in the workshop tray.
+ snapshot(sc,cam,px){const ratio=r.getPixelRatio(),old=r.getSize(new T.Vector2()),tone=r.toneMapping;r.setPixelRatio(1);r.setSize(px,px,false);r.toneMapping=T.ACESFilmicToneMapping;r.setClearColor(0x000000,0);r.clear();r.render(sc,cam);const url=r.domElement.toDataURL();r.toneMapping=tone;r.setPixelRatio(ratio);r.setSize(old.x,old.y,false);return url}
+}
+adventure=startAdventure(host)
+if(!location.search.includes('lab')){
+ enter()
+ if(adventure.adv.quality==='low')host.setQuality(true)
+ if(location.search.includes('play'))adventure.tabs();else{adventure.open('map');if(!adventure.adv.welcomed)adventure.welcome()}
+}else sandbox.visible=false
 function album(){
  $('title').textContent=tr('My animal stickers','我的动物贴纸')+' · '+s.stickers.length+'/65'
  $('list').innerHTML='<p>'+tr('Win a mission to reveal a friend. Tap any space to play that mission.','完成一关，认识一位新朋友。点格子可以玩对应关卡。')+'</p><div id="album">'+friends.map((a,i)=>'<button aria-label="'+tr('Mission ','任务 ')+(i+1)+'"><span>'+(s.stickers.includes(i)?a:'?')+'</span><small>'+(i+1)+'</small></button>').join('')+'</div>'

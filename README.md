@@ -1,3 +1,21 @@
+# How It Works 360 • Adventure Islands (4.0)
+Studio 3.0 plus an explorable layer. Open index.html (self-contained, no network), or serve the folder and open http://localhost:8000/.
+
+### What is new
+- Sea map of 13 islands. Pip, an original young engineer, sails between them. Islands open after two stars on the one before (Settings can open all).
+- Walkable 3D islands: stick, keys or tap to walk, 3 golden cogs and 5 field-note signs on each.
+- Workshop for 13 real mechanisms: build by dragging or tapping, take apart with a pull-apart view and guided camera tour, 2 fault cases, design challenges with computed readings. Coaster Cove adds a hill energy lab; Twinkle Fair adds a rider balancing puzzle.
+- Journal: field notes, part explanations, engineer words, 39 quiz questions, real-world links, home experiments, ranks and outfits.
+- Bright look by default (Night optional), English / 简体中文 / both, installable to a phone home screen, works offline once visited.
+- Addresses: ?play opens the original missions, ?lab the 10 engineering labs, ?2d forces SVG.
+
+The 195 missions, 13 stories, practice, stickers, 100 lab challenges and backup file from Studio 3.0 are kept; the backup now carries adventure progress too.
+
+### Build and test
+In source: npm ci, python3 build.py. Unit tests: node --test test/*.test.mjs. Browser checks: node test/e2e/<name>.mjs (needs Playwright and Chromium; see test/e2e/browser.mjs).
+New code is in source/adventure (mech.js is the physics, content-*.js the bilingual text).
+
+---
 # How It Works 360 • Studio 3.0
 Open index.html in a modern browser. It is self-contained and needs no network. Phone file previews can disable JavaScript. If needed serve this folder with python3 -m http.server 8000 and open http://localhost:8000/ in a browser. If using GitHub Pages, serve the folder containing index.html with relative paths. No site has been deployed. The app makes no external requests. Open gallery.html for actual browser captures. Claude Duet should read START_HERE.md.
 
