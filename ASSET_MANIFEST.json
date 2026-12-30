@@ -1,0 +1,224 @@
+[
+  {
+    "path": "art/Aurora.png",
+    "role": "Original AI-generated distant scenery or its WebP rendition",
+    "size": 1821933,
+    "sha256": "dbf07b0d0635ae55b93afd8c651e7b091ea73a2d68d7e69d29cc9f6bd9bf7a8d"
+  },
+  {
+    "path": "art/Harbour.png",
+    "role": "Original AI-generated distant scenery or its WebP rendition",
+    "size": 1602138,
+    "sha256": "6acdf258291a8baa45e5d3f50acaedcd4d0ece98905e72e7e6a6c4d7fe4969f1"
+  },
+  {
+    "path": "art/Jungle.png",
+    "role": "Original AI-generated distant scenery or its WebP rendition",
+    "size": 1815748,
+    "sha256": "bf513047f21cda7c60afae6ceb077762d7650cce0f144e1d94bdc8ea380b94c4"
+  },
+  {
+    "path": "art/Valley.png",
+    "role": "Original AI-generated distant scenery or its WebP rendition",
+    "size": 1715568,
+    "sha256": "7bc36cb86cd919f2349b60eb033e7efcc8e5a2564d83c0fdb1fd2c33dc0c5b48"
+  },
+  {
+    "path": "screens/Island00.png",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 276520,
+    "sha256": "9f262375236e24c23fbbc9ee0205cdf15f3ac4a6ba7bcbb520a0dc5ffcff7f13"
+  },
+  {
+    "path": "screens/Island01.png",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 323257,
+    "sha256": "a2408502b060d441b855b51f7d1c316cd426a5f80f577e57bc142d663730b1a6"
+  },
+  {
+    "path": "screens/Island02.png",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 253507,
+    "sha256": "5cc2f273301b0f8c1fa784e6cdeeb9aa8a725ce721030bab5fd3b1ca112901b4"
+  },
+  {
+    "path": "screens/Island03.png",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 328794,
+    "sha256": "8a4f9e33ac0e48f29ad485a1af1dbbbff237b8990948c7845c49b76817d87112"
+  },
+  {
+    "path": "screens/Island04.png",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 328787,
+    "sha256": "9c66d5f135d7ea2996c5447e6cb80c4ef1b17a35abda0327a0dc1a408b3f1570"
+  },
+  {
+    "path": "screens/Island05.png",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 265046,
+    "sha256": "b47b7138c2cbb372772f1298484a7b726913c9e37637afbc672be14e9e871a27"
+  },
+  {
+    "path": "screens/Island06.png",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 296865,
+    "sha256": "3f5689215a58bb7867a6575b5b56f59cf0406602f732102261f8d7224a05156a"
+  },
+  {
+    "path": "screens/Island07.png",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 273851,
+    "sha256": "10659e443124d96f98f5b515002a5ff90196e478ff92a45dee8e5b185c50fae2"
+  },
+  {
+    "path": "screens/Island08.png",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 325879,
+    "sha256": "9799e82e994109ebb669c8237e6ba4cacd46ac1cd3e7742a4091fab66c4dbe84"
+  },
+  {
+    "path": "screens/Island09.png",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 313313,
+    "sha256": "24bee56a517e363751439b1620c5dafeabb7afd6944d6864a59417c46011d73d"
+  },
+  {
+    "path": "screens/Island10.png",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 318459,
+    "sha256": "e2a7fdb5a5bd1ea36b30794bc4f3f420894be225dec4644125f2b4accbe6ad98"
+  },
+  {
+    "path": "screens/Island11.png",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 290477,
+    "sha256": "d9ab29228b7ec9f16b2f2a7b44bf14377bd619d70b4eacab1fd363c7090762da"
+  },
+  {
+    "path": "screens/Island12.png",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 307868,
+    "sha256": "6da79414d83745a812d37e3fa299ad81cd28c4e425a14450001a042e25278fe4"
+  },
+  {
+    "path": "screens/Mobile.png",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 213306,
+    "sha256": "01851788339caa78a6e40a2b006394a259b5a2bf6525d2370cbfcfdbd0563afb"
+  },
+  {
+    "path": "screens/Passport.png",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 109697,
+    "sha256": "0701155bba63b5bb966573979f9be07f21af73357bf8c56854b2b92c4bfa06bb"
+  },
+  {
+    "path": "screens/RideView.png",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 205820,
+    "sha256": "86900d79f4ba85952be5e507ebe3cc73ffde2f80ac72257cceee430c0a578571"
+  },
+  {
+    "path": "source/art/island00.webp",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 12300,
+    "sha256": "acc4e75f98b46ea14f43ea968749b25de03847f763bd4b84ca195de308205c10"
+  },
+  {
+    "path": "source/art/island01.webp",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 13502,
+    "sha256": "569f67193e188d5ba0c883f83399ad6d7b6af56f1992f642366c99ffac721c06"
+  },
+  {
+    "path": "source/art/island02.webp",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 11604,
+    "sha256": "2929a2b6e14b7328491757c29637508351b24ecc7d8f2d2576c65874f5673230"
+  },
+  {
+    "path": "source/art/island03.webp",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 16148,
+    "sha256": "0693be7a652ec463e1e4506bf3a25ccde02a233ddfffd6b16c9738f7c0a1cc31"
+  },
+  {
+    "path": "source/art/island04.webp",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 14844,
+    "sha256": "f1732863aed3e1400f2c5afbb3f0f7acb38a5c430c31e2465285741b402eb498"
+  },
+  {
+    "path": "source/art/island05.webp",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 11842,
+    "sha256": "94ce69b760dae00f8ccdd67b736242c49858a0f39c5ba758c6465b6b8d1a8d5d"
+  },
+  {
+    "path": "source/art/island06.webp",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 13446,
+    "sha256": "d523de989c05796d8d68f29b3dcc2ee0cafbe4c129af3f7237ca83e20ebbaa97"
+  },
+  {
+    "path": "source/art/island07.webp",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 12886,
+    "sha256": "cf462d6f74629fb52f78fbc472bc2d53f2c8fb774e8842adb05c8d656175e78e"
+  },
+  {
+    "path": "source/art/island08.webp",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 15998,
+    "sha256": "e3df715404ac0b31c4b3444f238fa2018f6802a4bdc8847184ef229f07930317"
+  },
+  {
+    "path": "source/art/island09.webp",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 14176,
+    "sha256": "0a358bdeb8e3b97741b646145214f4704503e5e0747cad62fc1c416dd6be5599"
+  },
+  {
+    "path": "source/art/island10.webp",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 11902,
+    "sha256": "c43227a6db52a1f5f517d1db05a7b8cb1864464331e26799f0e47797356bfbde"
+  },
+  {
+    "path": "source/art/island11.webp",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 12704,
+    "sha256": "ad82113f2d2f6a9d20d72ed1ba55275666f361bf4ea40725a4573c1cbaebfc06"
+  },
+  {
+    "path": "source/art/island12.webp",
+    "role": "Gameplay capture or menu thumbnail",
+    "size": 14422,
+    "sha256": "9d634432c6bc9b4311971a645cd4ff2d5916cbebc296b31e98e17d024ddf9047"
+  },
+  {
+    "path": "source/art/world0.webp",
+    "role": "Original AI-generated distant scenery or its WebP rendition",
+    "size": 109432,
+    "sha256": "8b6d515c5a04085e5f2891fa8e985354d18aa4efd2660f1830e4638270bfc469"
+  },
+  {
+    "path": "source/art/world1.webp",
+    "role": "Original AI-generated distant scenery or its WebP rendition",
+    "size": 122528,
+    "sha256": "a842fa80a4149b94f57b8cc8b66d6d624c21b313f04f8dc46bc58b4144ae529c"
+  },
+  {
+    "path": "source/art/world2.webp",
+    "role": "Original AI-generated distant scenery or its WebP rendition",
+    "size": 63252,
+    "sha256": "745a4d46e536a109732e74fcfd25a39eeb34659b91fb6170ee41280ba034cf38"
+  },
+  {
+    "path": "source/art/world3.webp",
+    "role": "Original AI-generated distant scenery or its WebP rendition",
+    "size": 87638,
+    "sha256": "d766f1268541c8ff0031cac2b21552c29d15919c7f60104cc9642946fb55b9a3"
+  }
+]
